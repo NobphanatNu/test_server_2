@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบล็อกอิน</title>
+</head>
+<body>
+  <h2>สมัครสมาชิก</h2>
+  <form id="registerForm">
+    <input type="text" id="regUsername" placeholder="ชื่อผู้ใช้" required>
+    <input type="password" id="regPassword" placeholder="รหัสผ่าน" required>
+    <button type="submit">สมัครสมาชิก</button>
+  </form>
+
+  <h2>เข้าสู่ระบบ</h2>
+  <form id="loginForm">
+    <input type="text" id="loginUsername" placeholder="ชื่อผู้ใช้" required>
+    <input type="password" id="loginPassword" placeholder="รหัสผ่าน" required>
+    <button type="submit">เข้าสู่ระบบ</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    // สมัครสมาชิก
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("regUsername").value;
+      const password = document.getElementById("regPassword").value;
+
+      const res = await fetch("/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      document.getElementById("result").innerText = await res.text();
+    });
+
+    // เข้าสู่ระบบ
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value;
+      const password = document.getElementById("loginPassword").value;
+
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      document.getElementById("result").innerText = await res.text();
+    });
+  </script>
+</body>
+</html>
